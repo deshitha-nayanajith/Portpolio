@@ -1,0 +1,61 @@
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2rem;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 1rem;
+  margin: -1rem; /* Offset padding */
+}
+
+/* Custom Scrollbar for the skills grid */
+.skills-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.skills-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.skills-grid::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+#skills:hover .skills-grid::-webkit-scrollbar-thumb,
+.skills-grid:hover::-webkit-scrollbar-thumb {
+  background: var(--accent);
+}
+
+.skills-grid::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px -10px var(--accent-glow);
+  border-color: var(--accent);
+}
+
+.skill-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: flex;
+}
+
+.skill-name {
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}

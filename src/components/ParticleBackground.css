@@ -1,0 +1,42 @@
+.particle-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle.code-tag {
+  position: absolute;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+  animation: floatCodeTag linear infinite;
+  will-change: transform, opacity;
+  text-shadow: 0 0 12px var(--accent-glow);
+}
+
+@keyframes floatCodeTag {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-200px) translateX(30px);
+  }
+  92% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-420px) translateX(-20px);
+    opacity: 0;
+  }
+}

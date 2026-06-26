@@ -1,0 +1,91 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-bio {
+  padding: 2.5rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.about-bio strong {
+  color: var(--text-primary);
+}
+
+.about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 0.5rem; /* Space for scrollbar */
+}
+
+/* Custom Scrollbar for About boxes */
+.about-bio::-webkit-scrollbar,
+.about-highlights::-webkit-scrollbar {
+  width: 6px;
+}
+
+.about-bio::-webkit-scrollbar-track,
+.about-highlights::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.about-bio::-webkit-scrollbar-thumb,
+.about-highlights::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.about-bio:hover::-webkit-scrollbar-thumb,
+.about-highlights:hover::-webkit-scrollbar-thumb {
+  background: var(--accent);
+}
+
+.about-bio::-webkit-scrollbar-thumb:hover,
+.about-highlights::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.highlight-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 20px -10px var(--accent-glow);
+  border-color: var(--accent);
+}
+
+.highlight-icon {
+  margin-bottom: 0.5rem;
+}
+
+.highlight-card h3 {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.highlight-card p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}

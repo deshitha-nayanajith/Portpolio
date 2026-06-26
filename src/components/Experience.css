@@ -1,0 +1,128 @@
+.experience-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+@media (max-width: 900px) {
+  .experience-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.timeline-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.timeline-icon-header {
+  color: var(--accent);
+}
+
+.timeline {
+  position: relative;
+  border-left: 2px solid var(--glass-border);
+  padding-left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 20px -10px var(--accent-glow);
+  border-color: var(--accent);
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 1.5rem;
+  left: -2.65rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  background-color: var(--bg-color);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-glow);
+  z-index: 1;
+}
+
+.timeline-role {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.timeline-company {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.timeline-period {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  background: var(--glass-bg);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+}
+
+.timeline-desc-list {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  list-style-type: disc;
+  padding-left: 1.2rem;
+  margin-top: 0.5rem;
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.timeline-desc-list li {
+  margin-bottom: 0.5rem;
+}
+
+/* Custom Scrollbar for the description list */
+.timeline-desc-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.timeline-desc-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.timeline-desc-list::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.timeline-item:hover .timeline-desc-list::-webkit-scrollbar-thumb,
+.timeline-desc-list:hover::-webkit-scrollbar-thumb {
+  background: var(--accent);
+}
+
+.timeline-desc-list::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
