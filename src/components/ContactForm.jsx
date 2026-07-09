@@ -29,10 +29,11 @@ const ContactForm = () => {
         setStatus(t('contact.success'));
         e.target.reset();
       } else {
+        console.error("Web3Forms API Error:", data);
         setStatus(t('contact.error'));
       }
     } catch (error) {
-      console.error(error);
+      console.error("Network/Fetch Error:", error);
       setStatus(t('contact.networkError'));
     }
   };
