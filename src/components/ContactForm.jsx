@@ -14,8 +14,8 @@ const ContactForm = () => {
     // Using Web3Forms for email sending without a backend
     const formData = new FormData(e.target);
     
-    // IMPORTANT: Make sure to set VITE_WEB3FORMS_ACCESS_KEY in your Vercel Environment Variables
-    formData.append("access_key", import.meta.env.VITE_WEB3FORMS_ACCESS_KEY);
+    // Web3Forms Access Keys are public routing keys and are safe to include directly in frontend code.
+    formData.append("access_key", "4a0ba3e3-9c91-4a6b-a9f6-7d04430f3a3c");
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
