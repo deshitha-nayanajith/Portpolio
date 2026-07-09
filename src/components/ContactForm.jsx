@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { FiSend } from 'react-icons/fi';
+import { useTranslation } from 'react-i18next';
 import './ContactForm.css';
 
 const ContactForm = () => {
   const [status, setStatus] = useState('');
+  const { t } = useTranslation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('Sending...');
+    setStatus(t('contact.sending'));
     
     // Using Web3Forms for email sending without a backend
     const formData = new FormData(e.target);
@@ -24,47 +26,46 @@ const ContactForm = () => {
       const data = await response.json();
       
       if (data.success) {
-        setStatus('Message sent successfully!');
+        setStatus(t('contact.success'));
         e.target.reset();
       } else {
-        setStatus('Something went wrong. Please try again.');
+        setStatus(t('contact.error'));
       }
     } catch (error) {
       console.error(error);
-      setStatus('Failed to send. Please check your connection.');
+      setStatus(t('contact.networkError'));
     }
   };
 
   return (
     <section id="contact" className="section">
       <div className="container contact-container">
-        <h2 className="section-title">Get In Touch</h2>
+        <h2 className="section-title">{t('contact.title')}</h2>
         <p className="contact-desc">
-          I'm currently looking for new opportunities. Whether you have a question or just want to say hi, 
-          I'll try my best to get back to you!
+          {t('contact.desc')}
         </p>
         
         <form className="contact-form glass" onSubmit={handleSubmit}>
           <div className="form-group">
-            <label htmlFor="name">Name</label>
-            <input type="text" id="name" name="name" required placeholder="John Doe" />
+            <label htmlFor="name">{t('contact.name')}</label>
+            <input type="text" id="name" name="name" required placeholder={t('contact.namePlaceholder')} />
           </div>
           
           <div className="form-group">
-            <label htmlFor="email">Email</label>
-            <input type="email" id="email" name="email" required placeholder="john@example.com" />
+            <label htmlFor="email">{t('contact.email')}</label>
+            <input type="email" id="email" name="email" required placeholder={t('contact.emailPlaceholder')} />
           </div>
           
           <div className="form-group">
-            <label htmlFor="message">Message</label>
-            <textarea id="message" name="message" rows="5" required placeholder="Hello! I'd like to discuss..."></textarea>
+            <label htmlFor="message">{t('contact.message')}</label>
+            <textarea id="message" name="message" rows="5" required placeholder={t('contact.messagePlaceholder')}></textarea>
           </div>
           
           <button type="submit" className="btn btn-primary submit-btn">
-            Send Message <FiSend />
+            {t('contact.send')} <FiSend />
           </button>
           
-          {status && <p className={`status-message ${status.includes('success') ? 'success' : 'error'}`}>{status}</p>}
+          {status && <p className={`status-message ${status.includes(t('contact.success')) ? 'success' : 'error'}`}>{status}</p>}
         </form>
       </div>
     </section>

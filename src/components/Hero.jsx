@@ -9,6 +9,7 @@ const Hero = () => {
   const { t } = useTranslation();
   const [displayedName, setDisplayedName] = useState('');
   const [isTypingDone, setIsTypingDone] = useState(false);
+  const [showScrollIndicator, setShowScrollIndicator] = useState(true);
 
   useEffect(() => {
     let i = 0;
@@ -21,8 +22,30 @@ const Hero = () => {
         clearInterval(interval);
       }
     }, 80);
-    return () => clearInterval(interval);
+
+    const handleScroll = () => {
+      if (window.scrollY > 100) {
+        setShowScrollIndicator(false);
+      } else {
+        setShowScrollIndicator(true);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
+
+  const handleScrollClick = (e) => {
+    e.preventDefault();
+    const target = document.getElementById('about');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <section id="hero" className="hero section">
@@ -56,6 +79,19 @@ const Hero = () => {
             className="hero-image glass"
           />
         </div>
+      </div>
+
+      {/* Animated Scroll Down Indicator */}
+      <div className={`scroll-indicator ${showScrollIndicator ? 'visible' : ''}`}>
+        <a href="#about" onClick={handleScrollClick} aria-label="Scroll Down">
+          <div className="mouse-icon">
+            <div className="mouse-wheel"></div>
+          </div>
+          <div className="scroll-arrows">
+            <span></span>
+            <span></span>
+          </div>
+        </a>
       </div>
     </section>
   );

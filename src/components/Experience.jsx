@@ -1,47 +1,50 @@
 import React from 'react';
 import { FiBriefcase, FiBookOpen } from 'react-icons/fi';
+import { useTranslation } from 'react-i18next';
 import './Experience.css';
 
 const Experience = () => {
+  const { t } = useTranslation();
+
   const workExperience = [
     {
-      role: 'Software Engineering Internship',
-      company: 'Navitsa Technologies (Pvt) Ltd',
-      period: '2025 - 2026',
+      role: t('experience.work1.role'),
+      company: t('experience.work1.company'),
+      period: t('experience.work1.period'),
       description: [
-        'Developed and optimized SQL stored procedures for efficient data processing and retrieval.',
-        'Designed and generated dynamic reports using C# and related technologies.',
-        'Built and maintained web applications, contributing to both frontend and backend development.',
-        'Collaborated with team members to analyze requirements and implement scalable solutions.',
-        'Gained hands-on experience in database management, system design, and application development.'
+        t('experience.work1.desc1'),
+        t('experience.work1.desc2'),
+        t('experience.work1.desc3'),
+        t('experience.work1.desc4'),
+        t('experience.work1.desc5'),
       ],
     },
     {
-      role: 'Software Engineering Internship',
-      company: 'Colombo Stock Exchange',
-      period: 'Past Experience', // Assuming past based on Navitsa being 2025-2026
+      role: t('experience.work2.role'),
+      company: t('experience.work2.company'),
+      period: t('experience.work2.period'),
       description: [
-        'Developed and maintained internal web applications using ASP.NET to support stock exchange operations.',
-        'Designed and managed Oracle database tables and views to handle large-scale financial data securely and efficiently.',
-        'Wrote, modified, and optimized PL/SQL procedures and worked extensively with Oracle stored procedures.',
-        'Integrated ASP.NET front-end with Oracle back-end to ensure seamless data flow.',
-        'Collaborated with senior developers and DBAs to improve system features and reliability.',
-        'Key Projects: Education Academy Portal, OASYS API Development, and Perpetual Bond Module.'
+        t('experience.work2.desc1'),
+        t('experience.work2.desc2'),
+        t('experience.work2.desc3'),
+        t('experience.work2.desc4'),
+        t('experience.work2.desc5'),
+        t('experience.work2.desc6'),
       ],
     }
   ];
 
   const education = [
     {
-      degree: 'Bachelor of Information Technology',
-      institution: 'Sri Lanka Institute of Information Technology',
-      period: '2021 - 2026',
+      degree: t('experience.edu1.degree'),
+      institution: t('experience.edu1.institution'),
+      period: t('experience.edu1.period'),
       description: [
-        'Comprehensive undergraduate studies focusing on software engineering, database management, and modern web technologies.',
-        'Actively participated in practical assignments and projects that simulated real-world IT challenges.',
-        'Completed coursework in Data Structures, Algorithms, Object-Oriented Programming, and Web Application Development.',
-        'Collaborated with peers on team-based software engineering projects utilizing Agile methodologies.',
-        'Consistently maintained high academic standing while engaging in extracurricular coding activities.'
+        t('experience.edu1.desc1'),
+        t('experience.edu1.desc2'),
+        t('experience.edu1.desc3'),
+        t('experience.edu1.desc4'),
+        t('experience.edu1.desc5'),
       ],
     }
   ];
@@ -49,13 +52,13 @@ const Experience = () => {
   return (
     <section id="experience" className="section">
       <div className="container">
-        <h2 className="section-title">Experience & Education</h2>
+        <h2 className="section-title">{t('experience.title')}</h2>
         
         <div className="experience-container">
           {/* Work Experience Timeline */}
           <div className="timeline-section">
             <h3 className="timeline-title">
-              <FiBriefcase className="timeline-icon-header" /> Work Experience
+              <FiBriefcase className="timeline-icon-header" /> {t('experience.workTitle')}
             </h3>
             <div className="timeline">
               {workExperience.map((exp, index) => (
@@ -78,7 +81,7 @@ const Experience = () => {
           {/* Education Timeline */}
           <div className="timeline-section">
             <h3 className="timeline-title">
-              <FiBookOpen className="timeline-icon-header" /> Education
+              <FiBookOpen className="timeline-icon-header" /> {t('experience.educationTitle')}
             </h3>
             <div className="timeline">
               {education.map((edu, index) => (

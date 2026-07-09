@@ -1,9 +1,12 @@
 import React from 'react';
 import { FaReact, FaNodeJs, FaPython, FaDocker, FaGitAlt, FaDatabase, FaCode, FaServer } from 'react-icons/fa';
 import { SiTypescript, SiTailwindcss, SiMongodb, SiPostgresql, SiNextdotjs, SiTensorflow, SiPytorch, SiOpenai } from 'react-icons/si';
+import { useTranslation } from 'react-i18next';
 import './Skills.css';
 
 const Skills = () => {
+  const { t } = useTranslation();
+
   const skills = [
     { name: 'React', icon: <FaReact color="#61DAFB" /> },
     { name: 'TypeScript', icon: <SiTypescript color="#3178C6" /> },
@@ -27,7 +30,7 @@ const Skills = () => {
   return (
     <section id="skills" className="section">
       <div className="container">
-        <h2 className="section-title">My Skills</h2>
+        <h2 className="section-title">{t('skills.title')}</h2>
         <div className="skills-grid">
           {skills.map((skill, index) => (
             <div key={index} className="skill-card glass">

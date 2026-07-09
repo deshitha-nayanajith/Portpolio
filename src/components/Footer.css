@@ -1,6 +1,7 @@
+/* ===== Footer ===== */
 .footer {
   margin-top: 4rem;
-  padding: 2rem 0;
+  padding: 2.5rem 0;
   border-bottom: none;
   border-left: none;
   border-right: none;
@@ -11,26 +12,237 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
+/* ===== Social Icons Row ===== */
 .footer-socials {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.8rem;
 }
 
-.footer-socials a {
+/* ===== Individual Icon Link ===== */
+.social-icon-link {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              background 0.35s ease;
+  overflow: visible;
+}
+
+.social-icon-link:hover {
+  transform: translateY(-6px) scale(1.08);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ===== Animated Border ===== */
+.social-icon-border {
+  position: absolute;
+  inset: -1px;
+  border-radius: 14px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.1)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: background 0.4s ease, opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.social-icon-link:hover .social-icon-border {
+  background: linear-gradient(
+    135deg,
+    var(--icon-color, var(--accent)),
+    transparent 40%,
+    var(--icon-color, var(--accent))
+  );
+  opacity: 1;
+}
+
+/* ===== Glow Behind Icon ===== */
+.social-icon-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    var(--icon-glow, var(--icon-color, var(--accent))) 0%,
+    transparent 70%
+  );
+  filter: blur(14px);
+}
+
+.social-icon-link:hover .social-icon-glow {
+  opacity: 0.4;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(1.15); }
+}
+
+/* ===== SVG Icon ===== */
+.social-icon-svg {
+  position: relative;
+  z-index: 2;
   color: var(--text-secondary);
-  transition: color 0.3s ease, transform 0.3s ease;
+  transition: color 0.35s ease, filter 0.35s ease;
 }
 
-.footer-socials a:hover {
-  color: var(--accent);
-  transform: translateY(-3px);
+.social-icon-link:hover .social-icon-svg {
+  color: var(--icon-color, var(--accent));
+  filter: drop-shadow(0 0 8px var(--icon-glow, var(--icon-color, var(--accent))));
 }
 
+/* ===== Tooltip ===== */
+.social-icon-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 10;
+}
+
+.social-icon-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.8);
+}
+
+.social-icon-link:hover .social-icon-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===================================================================
+   DARK MODE — Platform-Specific Colors
+   =================================================================== */
+.social-icon-link[data-platform="github"] {
+  --icon-color: #c9d1d9;
+  --icon-glow: rgba(201, 209, 217, 0.6);
+}
+
+.social-icon-link[data-platform="linkedin"] {
+  --icon-color: #58a6ff;
+  --icon-glow: rgba(88, 166, 255, 0.6);
+}
+
+.social-icon-link[data-platform="phone"] {
+  --icon-color: #4ade80;
+  --icon-glow: rgba(74, 222, 128, 0.6);
+}
+
+.social-icon-link[data-platform="email"] {
+  --icon-color: #c084fc;
+  --icon-glow: rgba(192, 132, 252, 0.6);
+}
+
+/* ===== Footer Text ===== */
 .footer-text {
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  opacity: 0.7;
+}
+
+/* ===================================================================
+   LIGHT MODE — Full Override
+   =================================================================== */
+[data-theme="light"] .social-icon-link {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .social-icon-link:hover {
+  background: rgba(0, 0, 0, 0.07);
+}
+
+[data-theme="light"] .social-icon-border {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.08),
+    rgba(0, 0, 0, 0.02),
+    rgba(0, 0, 0, 0.08)
+  );
+}
+
+/* Light mode platform colors — darker & saturated for contrast on white */
+[data-theme="light"] .social-icon-link[data-platform="github"] {
+  --icon-color: #24292f;
+  --icon-glow: rgba(36, 41, 47, 0.35);
+}
+
+[data-theme="light"] .social-icon-link[data-platform="linkedin"] {
+  --icon-color: #0a66c2;
+  --icon-glow: rgba(10, 102, 194, 0.4);
+}
+
+[data-theme="light"] .social-icon-link[data-platform="phone"] {
+  --icon-color: #16a34a;
+  --icon-glow: rgba(22, 163, 74, 0.4);
+}
+
+[data-theme="light"] .social-icon-link[data-platform="email"] {
+  --icon-color: #9333ea;
+  --icon-glow: rgba(147, 51, 234, 0.4);
+}
+
+[data-theme="light"] .social-icon-link:hover .social-icon-glow {
+  opacity: 0.25;
+}
+
+[data-theme="light"] .social-icon-tooltip {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] .social-icon-tooltip::after {
+  border-top-color: rgba(15, 23, 42, 0.9);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .footer-socials {
+    gap: 1.2rem;
+  }
+
+  .social-icon-link {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
 }

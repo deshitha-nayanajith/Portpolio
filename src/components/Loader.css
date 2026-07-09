@@ -1,0 +1,116 @@
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #050505;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              visibility 0.8s ease;
+}
+
+.loader-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  z-index: 10;
+}
+
+/* ===== Futuristic Spinner ===== */
+.hex-spinner {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px dashed rgba(59, 130, 246, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spinClockwise 8s linear infinite;
+}
+
+.hex-inner {
+  width: 50px;
+  height: 50px;
+  border-radius: 35%;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 15px var(--accent-glow);
+  animation: spinCounter 3s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+}
+
+.hex-glow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--accent-hover);
+  border-radius: 50%;
+  top: -5px;
+  left: calc(50% - 5px);
+  box-shadow: 0 0 20px 5px var(--accent-glow);
+}
+
+@keyframes spinClockwise {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinCounter {
+  to { transform: rotate(-360deg); }
+}
+
+/* ===== Console/Prompt Text ===== */
+.loader-console {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.console-prompt {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.console-cursor {
+  animation: blinkCursor 0.8s infinite;
+  color: var(--accent);
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* ===== Loader Grid Background ===== */
+.loader-grid {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+  z-index: -1;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+}
