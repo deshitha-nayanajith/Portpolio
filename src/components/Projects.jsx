@@ -117,7 +117,7 @@ const Projects = () => {
       techStack: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MySQL', 'Docker'],
       category: 'Web',
       image: '/projects/vasantha-pos-v2.jpg',
-      images: ['/projects/vasantha-pos-v2.jpg', '/vasantha-pos.png'],
+      images: ['/projects/vasantha-pos-v2.jpg'],
       github: 'https://github.com/deshitha-nayanajith/welding-pos.git',
       live: '#',
     },

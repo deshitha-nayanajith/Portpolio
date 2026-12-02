@@ -10,6 +10,7 @@ const CERTIFICATIONS = [
   { key: 'cert4', icon: <FiGlobe size={22} />, year: '2024' },
   { key: 'cert5', icon: <FiShield size={22} />, year: '2024' },
   { key: 'cert6', icon: <FiCpu size={22} />, year: '2024' },
+  { key: 'cert7', icon: <FiCpu size={22} /> },
 ];
 
 const Certifications = () => {
@@ -28,7 +29,7 @@ const Certifications = () => {
             <article key={cert.key} className="cert-card glass">
               <div className="cert-card-top">
                 <span className="cert-icon-box">{cert.icon}</span>
-                <span className="cert-year">{cert.year}</span>
+                {cert.year && <span className="cert-year">{cert.year}</span>}
               </div>
               <h3 className="cert-title">{t(`certifications.${cert.key}.title`)}</h3>
               <p className="cert-issuer">

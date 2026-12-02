@@ -205,6 +205,8 @@ const translationEN = {
   "certifications.cert5.issuer": "Cisco Networking Academy",
   "certifications.cert6.title": "Certificate in AI/ML (Stage-01)",
   "certifications.cert6.issuer": "SLIIT",
+  "certifications.cert7.title": "Certificate in AI/ML (Stage-02)",
+  "certifications.cert7.issuer": "SLIIT",
 
   // Contact
   "contact.eyebrow": "// 06. Connect",
@@ -430,6 +432,8 @@ const translationDE = {
   "certifications.cert5.issuer": "Cisco Networking Academy",
   "certifications.cert6.title": "Zertifikat in AI/ML (Stage-01)",
   "certifications.cert6.issuer": "SLIIT",
+  "certifications.cert7.title": "Zertifikat in AI/ML (Stage-02)",
+  "certifications.cert7.issuer": "SLIIT",
 
   // Contact
   "contact.eyebrow": "// 06. Kontakt",
