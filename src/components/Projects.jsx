@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { FiGithub, FiExternalLink, FiX, FiCode, FiChevronLeft, FiChevronRight, FiImage } from 'react-icons/fi';
 import { useTranslation } from 'react-i18next';
 import './Projects.css';
@@ -21,9 +22,9 @@ const COCOSHIELD_IMAGES = [
 ];
 
 const GROCERYPRO_IMAGES = [
+  '/projects/grocerypro/1.png',
   '/projects/grocerypro/2.png',
   '/projects/grocerypro/2.2.png',
-  '/projects/grocerypro/1.png',
   '/projects/grocerypro/3.png',
   '/projects/grocerypro/4.png',
   '/projects/grocerypro/5.png',
@@ -322,8 +323,8 @@ const Projects = () => {
         </div>
       </div>
 
-      {/* Project Details & Multi-Screenshot Modal */}
-      {selectedProject && (
+      {/* Project Details & Multi-Screenshot Modal (portaled to body to avoid section transform/z-index traps) */}
+      {selectedProject && createPortal(
         <div className="modal-backdrop" onClick={() => setSelectedProject(null)}>
           <div className="modal-content glass animate-scale-up" onClick={(e) => e.stopPropagation()}>
             <button className="modal-close-btn" onClick={() => setSelectedProject(null)} aria-label={t('projects.modal.close')}>
@@ -444,7 +445,8 @@ const Projects = () => {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

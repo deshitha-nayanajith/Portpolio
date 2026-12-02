@@ -237,21 +237,21 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(5, 5, 5, 0.7);
+  background-color: rgba(5, 5, 5, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  z-index: 2000;
+  z-index: 3000;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 2rem;
+  padding: 1.5rem;
   animation: fadeInModal 0.3s ease forwards;
 }
 
 .modal-content {
   width: 100%;
-  max-width: 1000px;
-  height: 80vh;
+  max-width: 1040px;
+  height: min(84vh, 740px);
   border-radius: 20px;
   overflow: hidden;
   position: relative;
@@ -579,17 +579,13 @@
 
   .modal-media-banner {
     flex: none;
-    height: 250px;
+    height: 290px;
     border-right: none;
     border-bottom: 1px solid var(--glass-border);
   }
-  
-  .modal-media-banner.portrait {
-    padding: 1rem;
-  }
 
   .modal-info-scroll {
-    padding: 2rem 1.5rem;
+    padding: 1.5rem;
   }
 
   .modal-title {
