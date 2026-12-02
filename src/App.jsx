@@ -7,6 +7,7 @@ import Stats from './components/Stats';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Certifications from './components/Certifications';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
@@ -32,6 +33,7 @@ function App() {
             <div className="reveal reveal-delay-1"><Skills /></div>
             <div className="reveal reveal-delay-1"><Experience /></div>
             <div className="reveal"><Projects /></div>
+            <div className="reveal reveal-delay-1"><Certifications /></div>
             <div className="reveal reveal-delay-2"><ContactForm /></div>
           </main>
           <Footer />

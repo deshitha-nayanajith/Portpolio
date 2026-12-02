@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { FiGithub, FiExternalLink, FiX } from 'react-icons/fi';
+import { FiGithub, FiExternalLink, FiX, FiCode } from 'react-icons/fi';
 import { useTranslation } from 'react-i18next';
 import './Projects.css';
+
+const hasValidUrl = (url) => Boolean(url && url !== '#');
 
 const Projects = () => {
   const [filter, setFilter] = useState('All');
@@ -19,11 +21,7 @@ const Projects = () => {
 
   // Prevent scroll when modal is open
   useEffect(() => {
-    if (selectedProject) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = selectedProject ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -46,7 +44,7 @@ const Projects = () => {
       category: 'Web',
       image: '/vasantha-pos.png',
       github: 'https://github.com/it21378034/PopSystem.git',
-      live: '#'
+      live: '#',
     },
     {
       id: 2,
@@ -60,12 +58,12 @@ const Projects = () => {
       ],
       challenge: t('projects.project2.challenge'),
       solution: t('projects.project2.solution'),
-      techStack: ['React Native', 'Expo', 'FastAPI', 'Firebase', 'Python ML', 'NLP'],
+      techStack: ['React Native', 'Python', 'FastAPI', 'Firebase', 'NLP'],
       category: 'Mobile',
       portrait: true,
-      image: 'https://media.licdn.com/dms/image/v2/D5622AQFHkUhHCFviPA/feedshare-shrink_800/B56ZhVYyOkHMAg-/0/1753779219937?e=1784160000&v=beta&t=PzBvn0ctbXhRQxSXYNyTo5PEp-uwY9HyCZz_xjfNfJQ',
+      image: '/cocoshield.jpg',
       github: 'https://github.com/it21378034/CocoShild-Mobile-App.git',
-      live: '#'
+      live: '#',
     },
     {
       id: 3,
@@ -83,7 +81,7 @@ const Projects = () => {
       category: 'Web',
       image: '/cse-trade-plus.png',
       github: 'https://github.com/it21378034/CSE-Trade-Plus.git',
-      live: '#'
+      live: '#',
     },
     {
       id: 4,
@@ -97,11 +95,11 @@ const Projects = () => {
       ],
       challenge: t('projects.project4.challenge'),
       solution: t('projects.project4.solution'),
-      techStack: ['React', 'Node.js', 'MongoDB', 'Redux'],
-      category: 'Web',
-      image: 'https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=800&auto=format&fit=crop',
+      techStack: ['C#', '.NET', 'MySQL', 'Visual Studio', 'OOP'],
+      category: 'Desktop',
+      image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop',
       github: '#',
-      live: '#'
+      live: '#',
     },
     {
       id: 5,
@@ -115,11 +113,11 @@ const Projects = () => {
       ],
       challenge: t('projects.project5.challenge'),
       solution: t('projects.project5.solution'),
-      techStack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Tailwind'],
+      techStack: ['Spring Boot', 'Java', 'MongoDB', 'REST API', 'MVC'],
       category: 'Web',
-      image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?q=80&w=800&auto=format&fit=crop',
+      image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop',
       github: '#',
-      live: '#'
+      live: '#',
     },
     {
       id: 6,
@@ -133,34 +131,47 @@ const Projects = () => {
       ],
       challenge: t('projects.project6.challenge'),
       solution: t('projects.project6.solution'),
-      techStack: ['Flutter', 'Dart', 'SQLite'],
+      techStack: ['React Native', 'Firebase', 'Augmented Reality', 'Cloud'],
       category: 'Mobile',
-      image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800&auto=format&fit=crop',
+      image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop',
       github: '#',
-      live: '#'
+      live: '#',
     },
+  ];
+
+  const categories = [
+    { key: 'All', label: t('projects.filter.all') },
+    { key: 'Web', label: t('projects.filter.web') },
+    { key: 'Mobile', label: t('projects.filter.mobile') },
+    { key: 'Desktop', label: t('projects.filter.desktop') },
   ];
 
   const filteredProjects = filter === 'All'
     ? projectData
-    : projectData.filter(project => project.category === filter);
+    : projectData.filter((project) => project.category === filter);
 
   return (
     <section id="projects" className="section">
       <div className="container">
-        <h2 className="section-title">{t('projects.title')}</h2>
+        <div className="section-header-group">
+          <span className="section-eyebrow">{t('projects.eyebrow')}</span>
+          <h2 className="section-title">{t('projects.title')}</h2>
+        </div>
 
         {/* Filter Buttons */}
-        <div className="project-filters">
-          <button className={`filter-btn ${filter === 'All' ? 'active' : ''}`} onClick={() => setFilter('All')}>
-            {t('projects.filter.all')}
-          </button>
-          <button className={`filter-btn ${filter === 'Web' ? 'active' : ''}`} onClick={() => setFilter('Web')}>
-            {t('projects.filter.web')}
-          </button>
-          <button className={`filter-btn ${filter === 'Mobile' ? 'active' : ''}`} onClick={() => setFilter('Mobile')}>
-            {t('projects.filter.mobile')}
-          </button>
+        <div className="project-filters" role="tablist" aria-label="Project categories">
+          {categories.map((cat) => (
+            <button
+              key={cat.key}
+              type="button"
+              role="tab"
+              aria-selected={filter === cat.key}
+              className={`filter-btn ${filter === cat.key ? 'active' : ''}`}
+              onClick={() => setFilter(cat.key)}
+            >
+              {cat.label}
+            </button>
+          ))}
         </div>
 
         {/* Projects Grid */}
@@ -170,17 +181,21 @@ const Projects = () => {
               key={project.id}
               className="project-card glass animate-fade-in"
               onClick={() => setSelectedProject(project)}
-              style={{ cursor: 'pointer' }}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedProject(project);
+                }
+              }}
             >
-              <div
-                className={`project-image-container${project.portrait ? ' portrait' : ''}`}
-                style={project.customBg ? { background: project.customBg } : {}}
-              >
+              <div className={`project-image-container${project.portrait ? ' portrait' : ''}`}>
                 <img
                   src={project.image}
                   alt={project.title}
                   loading="lazy"
-                  className={`project-image${project.customBg ? ' blended' : ''}`}
+                  className="project-image"
                 />
               </div>
               <div className="project-content-wrapper">
@@ -197,12 +212,24 @@ const Projects = () => {
                   </div>
                 </div>
                 <div className="project-links" onClick={(e) => e.stopPropagation()}>
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                    <FiGithub size={20} />
-                  </a>
-                  <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
-                    <FiExternalLink size={20} />
-                  </a>
+                  {hasValidUrl(project.github) && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} GitHub`}>
+                      <FiGithub size={19} />
+                    </a>
+                  )}
+                  {hasValidUrl(project.live) && (
+                    <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} Live Demo`}>
+                      <FiExternalLink size={19} />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    className="project-details-link"
+                    onClick={() => setSelectedProject(project)}
+                  >
+                    <FiCode size={15} aria-hidden="true" />
+                    {t('projects.viewDetails')}
+                  </button>
                 </div>
               </div>
             </div>
@@ -210,21 +237,19 @@ const Projects = () => {
         </div>
       </div>
 
-      {/* Futuristic Glassmorphic Project Details Modal */}
+      {/* Project Details Modal */}
       {selectedProject && (
         <div className="modal-backdrop" onClick={() => setSelectedProject(null)}>
           <div className="modal-content glass animate-scale-up" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close-btn" onClick={() => setSelectedProject(null)} aria-label="Close modal">
+            <button className="modal-close-btn" onClick={() => setSelectedProject(null)} aria-label={t('projects.modal.close')}>
               <FiX size={24} />
             </button>
 
             <div className="modal-body-layout">
-              {/* Left Side: Media Banner */}
               <div className={`modal-media-banner ${selectedProject.portrait ? 'portrait' : ''}`}>
                 <img src={selectedProject.image} alt={selectedProject.title} />
               </div>
 
-              {/* Right Side: Specifications and details */}
               <div className="modal-info-scroll">
                 <div className="modal-header">
                   <span className="modal-category">{selectedProject.category}</span>
@@ -235,7 +260,6 @@ const Projects = () => {
                   <p className="modal-description">{selectedProject.description}</p>
                 </div>
 
-                {/* Key Features List */}
                 <div className="modal-section">
                   <h4 className="modal-section-title">{t('projects.modal.features')}</h4>
                   <ul className="modal-features-list">
@@ -245,7 +269,6 @@ const Projects = () => {
                   </ul>
                 </div>
 
-                {/* Challenges and Solutions */}
                 {(selectedProject.challenge || selectedProject.solution) && (
                   <div className="modal-section">
                     <h4 className="modal-section-title">{t('projects.modal.challenges')}</h4>
@@ -264,7 +287,6 @@ const Projects = () => {
                   </div>
                 )}
 
-                {/* Tech Stack used */}
                 <div className="modal-section">
                   <div className="project-tech">
                     {selectedProject.techStack.map((tech, i) => (
@@ -273,15 +295,20 @@ const Projects = () => {
                   </div>
                 </div>
 
-                {/* Project Links CTA */}
-                <div className="modal-footer-cta">
-                  <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline modal-cta-btn">
-                    <FiGithub size={18} /> {t('projects.modal.code')}
-                  </a>
-                  <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary modal-cta-btn">
-                    <FiExternalLink size={18} /> {t('projects.modal.demo')}
-                  </a>
-                </div>
+                {(hasValidUrl(selectedProject.github) || hasValidUrl(selectedProject.live)) && (
+                  <div className="modal-footer-cta">
+                    {hasValidUrl(selectedProject.github) && (
+                      <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline modal-cta-btn">
+                        <FiGithub size={18} /> {t('projects.modal.code')}
+                      </a>
+                    )}
+                    {hasValidUrl(selectedProject.live) && (
+                      <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary modal-cta-btn">
+                        <FiExternalLink size={18} /> {t('projects.modal.demo')}
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>

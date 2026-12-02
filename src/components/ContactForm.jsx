@@ -41,7 +41,10 @@ const ContactForm = () => {
   return (
     <section id="contact" className="section">
       <div className="container contact-container">
-        <h2 className="section-title">{t('contact.title')}</h2>
+        <div className="section-header-group">
+          <span className="section-eyebrow">{t('contact.eyebrow')}</span>
+          <h2 className="section-title">{t('contact.title')}</h2>
+        </div>
         <p className="contact-desc">
           {t('contact.desc')}
         </p>

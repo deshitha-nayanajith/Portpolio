@@ -31,7 +31,7 @@ const Experience = () => {
         t('experience.work2.desc5'),
         t('experience.work2.desc6'),
       ],
-    }
+    },
   ];
 
   const education = [
@@ -44,16 +44,26 @@ const Experience = () => {
         t('experience.edu1.desc2'),
         t('experience.edu1.desc3'),
         t('experience.edu1.desc4'),
-        t('experience.edu1.desc5'),
       ],
-    }
+    },
+    {
+      degree: t('experience.edu2.degree'),
+      institution: t('experience.edu2.institution'),
+      period: t('experience.edu2.period'),
+      description: [
+        t('experience.edu2.desc1'),
+      ],
+    },
   ];
 
   return (
     <section id="experience" className="section">
       <div className="container">
-        <h2 className="section-title">{t('experience.title')}</h2>
-        
+        <div className="section-header-group">
+          <span className="section-eyebrow">{t('experience.eyebrow')}</span>
+          <h2 className="section-title">{t('experience.title')}</h2>
+        </div>
+
         <div className="experience-container">
           {/* Work Experience Timeline */}
           <div className="timeline-section">
@@ -62,16 +72,15 @@ const Experience = () => {
             </h3>
             <div className="timeline">
               {workExperience.map((exp, index) => (
-                <div key={index} className="timeline-item glass animate-fade-in">
-                  <div className="timeline-dot"></div>
+                <div key={index} className="timeline-item glass">
+                  <div className="timeline-dot" />
+                  <span className="timeline-period">{exp.period}</span>
                   <h4 className="timeline-role">{exp.role}</h4>
                   <h5 className="timeline-company">{exp.company}</h5>
-                  <span className="timeline-period">{exp.period}</span>
                   <ul className="timeline-desc-list">
-                    {Array.isArray(exp.description) 
-                      ? exp.description.map((item, i) => <li key={i}>{item}</li>)
-                      : <li>{exp.description}</li>
-                    }
+                    {exp.description.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
               ))}
@@ -85,16 +94,15 @@ const Experience = () => {
             </h3>
             <div className="timeline">
               {education.map((edu, index) => (
-                <div key={index} className="timeline-item glass animate-fade-in">
-                  <div className="timeline-dot"></div>
+                <div key={index} className="timeline-item glass">
+                  <div className="timeline-dot" />
+                  <span className="timeline-period">{edu.period}</span>
                   <h4 className="timeline-role">{edu.degree}</h4>
                   <h5 className="timeline-company">{edu.institution}</h5>
-                  <span className="timeline-period">{edu.period}</span>
                   <ul className="timeline-desc-list">
-                    {Array.isArray(edu.description) 
-                      ? edu.description.map((item, i) => <li key={i}>{item}</li>)
-                      : <li>{edu.description}</li>
-                    }
+                    {edu.description.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
                   </ul>
                 </div>
               ))}

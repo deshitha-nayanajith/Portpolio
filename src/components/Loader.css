@@ -9,8 +9,8 @@
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              visibility 0.8s ease;
+  transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              visibility 0.5s ease;
 }
 
 .loader-overlay.fade-out {
@@ -24,17 +24,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: 1.5rem;
   z-index: 10;
+  padding: 0 1.5rem;
+  max-width: 100%;
 }
 
 /* ===== Futuristic Spinner ===== */
 .hex-spinner {
   position: relative;
-  width: 80px;
-  height: 80px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
-  border: 2px dashed rgba(59, 130, 246, 0.25);
+  border: 2px dashed rgba(59, 130, 246, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -42,12 +44,21 @@
 }
 
 .hex-inner {
-  width: 50px;
-  height: 50px;
-  border-radius: 35%;
-  border: 3px solid var(--accent);
-  box-shadow: 0 0 15px var(--accent-glow);
+  width: 54px;
+  height: 54px;
+  border-radius: 32%;
+  border: 2.5px solid var(--accent);
+  box-shadow: 0 0 18px var(--accent-glow);
   animation: spinCounter 3s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+}
+
+.hex-core {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-hover);
+  animation: spinCounterText 8s linear infinite;
 }
 
 .hex-glow {
@@ -69,16 +80,23 @@
   to { transform: rotate(-360deg); }
 }
 
+@keyframes spinCounterText {
+  to { transform: rotate(-360deg); }
+}
+
 /* ===== Console/Prompt Text ===== */
 .loader-console {
   font-family: var(--font-mono);
-  font-size: 0.9rem;
-  letter-spacing: 0.1em;
+  font-size: clamp(0.75rem, 2.2vw, 0.92rem);
+  letter-spacing: 0.04em;
   color: var(--text-primary);
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  gap: 0.45rem;
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+  text-align: center;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .console-prompt {
@@ -96,6 +114,21 @@
   50% { opacity: 1; }
 }
 
+.loader-progress-track {
+  width: min(260px, 72vw);
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.loader-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #8b5cf6);
+  box-shadow: 0 0 10px var(--accent-glow);
+  transition: width 0.06s linear;
+}
+
 /* ===== Loader Grid Background ===== */
 .loader-grid {
   position: absolute;
@@ -105,9 +138,9 @@
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
   background-size: 40px 40px;
   background-position: center;
   z-index: -1;

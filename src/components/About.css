@@ -1,8 +1,8 @@
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: start;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.5rem;
+  align-items: stretch;
 }
 
 @media (max-width: 900px) {
@@ -12,12 +12,14 @@
 }
 
 .about-bio {
-  padding: 2.5rem;
-  font-size: 1.05rem;
+  padding: 2.25rem;
+  font-size: 1.02rem;
   line-height: 1.8;
   color: var(--text-secondary);
-  max-height: 400px;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.15rem;
 }
 
 .about-bio strong {
@@ -27,65 +29,44 @@
 .about-highlights {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  max-height: 400px;
-  overflow-y: auto;
-  padding-right: 0.5rem; /* Space for scrollbar */
-}
-
-/* Custom Scrollbar for About boxes */
-.about-bio::-webkit-scrollbar,
-.about-highlights::-webkit-scrollbar {
-  width: 6px;
-}
-
-.about-bio::-webkit-scrollbar-track,
-.about-highlights::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 4px;
-}
-
-.about-bio::-webkit-scrollbar-thumb,
-.about-highlights::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 4px;
-}
-
-.about-bio:hover::-webkit-scrollbar-thumb,
-.about-highlights:hover::-webkit-scrollbar-thumb {
-  background: var(--accent);
-}
-
-.about-bio::-webkit-scrollbar-thumb:hover,
-.about-highlights::-webkit-scrollbar-thumb:hover {
-  background: var(--text-secondary);
+  justify-content: space-between;
+  gap: 1.25rem;
 }
 
 .highlight-card {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.5rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: 1.4rem 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .highlight-card:hover {
-  transform: translateX(5px);
-  box-shadow: 0 5px 20px -10px var(--accent-glow);
+  transform: translateX(6px);
+  box-shadow: 0 10px 26px -12px var(--accent-glow);
   border-color: var(--accent);
 }
 
 .highlight-icon {
-  margin-bottom: 0.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .highlight-card h3 {
-  font-size: 1.1rem;
+  font-size: 1.06rem;
   color: var(--text-primary);
+  margin-bottom: 0.3rem;
 }
 
 .highlight-card p {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.55;
 }

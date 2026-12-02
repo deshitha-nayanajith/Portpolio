@@ -1,50 +1,60 @@
 import React, { useEffect, useState } from 'react';
 import './Loader.css';
 
+const BOOT_COMMAND = 'init deshitha.dev --stack="dotnet,react,cloud"';
+
 const Loader = ({ onFinish }) => {
   const [text, setText] = useState('');
+  const [progress, setProgress] = useState(0);
   const [fadeOut, setFadeOut] = useState(false);
-  const fullText = 'WELCOME...';
 
   useEffect(() => {
     let index = 0;
+    let fadeTimer = null;
+    let finishTimer = null;
+
     const interval = setInterval(() => {
-      if (index < fullText.length) {
-        setText((prev) => prev + fullText.charAt(index));
-        index++;
+      if (index < BOOT_COMMAND.length) {
+        index += 1;
+        setText(BOOT_COMMAND.slice(0, index));
+        setProgress(Math.round((index / BOOT_COMMAND.length) * 100));
       } else {
         clearInterval(interval);
-        // Start fade out after text typing completes
-        setTimeout(() => {
+        fadeTimer = setTimeout(() => {
           setFadeOut(true);
-          // Complete loading state after fade animation
-          setTimeout(() => {
+          finishTimer = setTimeout(() => {
             onFinish();
-          }, 800);
-        }, 1200);
+          }, 500);
+        }, 350);
       }
-    }, 60);
+    }, 24);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (fadeTimer) clearTimeout(fadeTimer);
+      if (finishTimer) clearTimeout(finishTimer);
+    };
   }, [onFinish]);
 
   return (
-    <div className={`loader-overlay ${fadeOut ? 'fade-out' : ''}`}>
+    <div className={`loader-overlay ${fadeOut ? 'fade-out' : ''}`} role="status" aria-live="polite">
       <div className="loader-container">
-        {/* Futuristic Hexagonal Spinner */}
         <div className="hex-spinner">
           <div className="hex-inner"></div>
+          <div className="hex-core">&lt;/&gt;</div>
           <div className="hex-glow"></div>
         </div>
 
-        {/* Typing code console */}
         <div className="loader-console">
-          <span className="console-prompt">&gt;</span>
+          <span className="console-prompt">$</span>
           <span className="console-text">{text}</span>
           <span className="console-cursor">_</span>
         </div>
 
-        {/* Background Grid Accent */}
+        <div className="loader-progress-track" aria-hidden="true">
+          <div className="loader-progress-fill" style={{ width: `${progress}%` }} />
+        </div>
+
         <div className="loader-grid"></div>
       </div>
     </div>

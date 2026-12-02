@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FiBriefcase, FiCode, FiCpu } from 'react-icons/fi';
+import { FiBriefcase, FiCode, FiCpu, FiAward } from 'react-icons/fi';
 import { useTranslation } from 'react-i18next';
 import './Stats.css';
 
@@ -9,9 +9,10 @@ const Stats = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   const stats = [
-    { icon: <FiBriefcase size={26} />, value: 1, suffix: '', label: t('stats.experience') },
-    { icon: <FiCode size={26} />, value: 6, suffix: '+', label: t('stats.projects') },
-    { icon: <FiCpu size={26} />, value: 17, suffix: '+', label: t('stats.technologies') },
+    { icon: <FiBriefcase size={24} />, value: 2, suffix: '', label: t('stats.experience') },
+    { icon: <FiCode size={24} />, value: 6, suffix: '+', label: t('stats.projects') },
+    { icon: <FiAward size={24} />, value: 6, suffix: '', label: t('stats.certifications') },
+    { icon: <FiCpu size={24} />, value: 18, suffix: '+', label: t('stats.technologies') },
   ];
 
   useEffect(() => {
@@ -22,7 +23,7 @@ const Stats = () => {
           observer.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
@@ -50,15 +51,23 @@ const AnimatedCounter = ({ target }) => {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    let start = 0;
-    const duration = 1500;
-    const stepTime = Math.max(Math.floor(duration / target), 50);
-    const timer = setInterval(() => {
-      start += 1;
-      setCount(start);
-      if (start >= target) clearInterval(timer);
-    }, stepTime);
-    return () => clearInterval(timer);
+    let frameId = null;
+    const duration = 1100;
+    const startTime = performance.now();
+
+    const tick = (now) => {
+      const elapsed = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      setCount(Math.round(eased * target));
+      if (elapsed < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => {
+      if (frameId) cancelAnimationFrame(frameId);
+    };
   }, [target]);
 
   return <>{count}</>;
