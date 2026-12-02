@@ -10,7 +10,7 @@ const Stats = () => {
 
   const stats = [
     { icon: <FiBriefcase size={24} />, value: 2, suffix: '', label: t('stats.experience') },
-    { icon: <FiCode size={24} />, value: 6, suffix: '+', label: t('stats.projects') },
+    { icon: <FiCode size={24} />, value: 7, suffix: '+', label: t('stats.projects') },
     { icon: <FiAward size={24} />, value: 6, suffix: '', label: t('stats.certifications') },
     { icon: <FiCpu size={24} />, value: 18, suffix: '+', label: t('stats.technologies') },
   ];

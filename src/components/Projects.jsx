@@ -1,23 +1,77 @@
-import React, { useState, useEffect } from 'react';
-import { FiGithub, FiExternalLink, FiX, FiCode } from 'react-icons/fi';
+import React, { useState, useEffect, useCallback } from 'react';
+import { FiGithub, FiExternalLink, FiX, FiCode, FiChevronLeft, FiChevronRight, FiImage } from 'react-icons/fi';
 import { useTranslation } from 'react-i18next';
 import './Projects.css';
 
 const hasValidUrl = (url) => Boolean(url && url !== '#');
 
+const COCOSHIELD_IMAGES = [
+  '/projects/cocoshield/02.png',
+  '/projects/cocoshield/01.png',
+  '/projects/cocoshield/03.png',
+  '/projects/cocoshield/04.png',
+  '/projects/cocoshield/05.png',
+  '/projects/cocoshield/06.png',
+  '/projects/cocoshield/07.png',
+  '/projects/cocoshield/08.png',
+  '/projects/cocoshield/09.png',
+  '/projects/cocoshield/10.png',
+  '/projects/cocoshield/11.png',
+  '/projects/cocoshield/12.png',
+];
+
+const GROCERYPRO_IMAGES = [
+  '/projects/grocerypro/2.png',
+  '/projects/grocerypro/2.2.png',
+  '/projects/grocerypro/1.png',
+  '/projects/grocerypro/3.png',
+  '/projects/grocerypro/4.png',
+  '/projects/grocerypro/5.png',
+  '/projects/grocerypro/6.png',
+  '/projects/grocerypro/7.png',
+  '/projects/grocerypro/8.png',
+  '/projects/grocerypro/9.png',
+  '/projects/grocerypro/10.png',
+  '/projects/grocerypro/11.png',
+  '/projects/grocerypro/13.png',
+];
+
 const Projects = () => {
   const [filter, setFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
   const { t } = useTranslation();
 
-  // Close modal on Escape key press
+  const openProjectModal = (project) => {
+    setSelectedProject(project);
+    setActiveImageIndex(0);
+  };
+
+  const activeImages = selectedProject
+    ? (selectedProject.images?.length ? selectedProject.images : [selectedProject.image])
+    : [];
+
+  const handlePrevImage = useCallback(() => {
+    if (!activeImages.length) return;
+    setActiveImageIndex((prev) => (prev - 1 + activeImages.length) % activeImages.length);
+  }, [activeImages.length]);
+
+  const handleNextImage = useCallback(() => {
+    if (!activeImages.length) return;
+    setActiveImageIndex((prev) => (prev + 1) % activeImages.length);
+  }, [activeImages.length]);
+
+  // Keyboard navigation for modal (Escape, ArrowLeft, ArrowRight)
   useEffect(() => {
+    if (!selectedProject) return undefined;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setSelectedProject(null);
+      if (e.key === 'ArrowLeft') handlePrevImage();
+      if (e.key === 'ArrowRight') handleNextImage();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [selectedProject, handlePrevImage, handleNextImage]);
 
   // Prevent scroll when modal is open
   useEffect(() => {
@@ -28,6 +82,25 @@ const Projects = () => {
   }, [selectedProject]);
 
   const projectData = [
+    {
+      id: 'grocerypro',
+      title: t('projects.grocerypro.title'),
+      description: t('projects.grocerypro.desc'),
+      features: [
+        t('projects.grocerypro.feat1'),
+        t('projects.grocerypro.feat2'),
+        t('projects.grocerypro.feat3'),
+        t('projects.grocerypro.feat4'),
+      ],
+      challenge: t('projects.grocerypro.challenge'),
+      solution: t('projects.grocerypro.solution'),
+      techStack: ['Next.js', 'React', 'Vercel AI SDK', 'REST API', 'Cloud POS', 'EN/SI i18n'],
+      category: 'Web',
+      image: GROCERYPRO_IMAGES[0],
+      images: GROCERYPRO_IMAGES,
+      github: 'https://github.com/deshitha-nayanajith/Shop-Pos-System.git',
+      live: 'https://shop-pos-system-seven.vercel.app/login',
+    },
     {
       id: 1,
       title: t('projects.project1.title'),
@@ -43,6 +116,7 @@ const Projects = () => {
       techStack: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MySQL', 'Docker'],
       category: 'Web',
       image: '/vasantha-pos.png',
+      images: ['/vasantha-pos.png'],
       github: 'https://github.com/it21378034/PopSystem.git',
       live: '#',
     },
@@ -61,7 +135,8 @@ const Projects = () => {
       techStack: ['React Native', 'Python', 'FastAPI', 'Firebase', 'NLP'],
       category: 'Mobile',
       portrait: true,
-      image: '/cocoshield.jpg',
+      image: COCOSHIELD_IMAGES[0],
+      images: COCOSHIELD_IMAGES,
       github: 'https://github.com/it21378034/CocoShild-Mobile-App.git',
       live: '#',
     },
@@ -80,6 +155,7 @@ const Projects = () => {
       techStack: ['React', 'Spring Boot', 'Java', 'Vite', 'Tailwind CSS', 'REST API'],
       category: 'Web',
       image: '/cse-trade-plus.png',
+      images: ['/cse-trade-plus.png'],
       github: 'https://github.com/it21378034/CSE-Trade-Plus.git',
       live: '#',
     },
@@ -98,6 +174,7 @@ const Projects = () => {
       techStack: ['C#', '.NET', 'MySQL', 'Visual Studio', 'OOP'],
       category: 'Desktop',
       image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop',
+      images: ['https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop'],
       github: '#',
       live: '#',
     },
@@ -116,6 +193,7 @@ const Projects = () => {
       techStack: ['Spring Boot', 'Java', 'MongoDB', 'REST API', 'MVC'],
       category: 'Web',
       image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop',
+      images: ['https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop'],
       github: '#',
       live: '#',
     },
@@ -134,6 +212,7 @@ const Projects = () => {
       techStack: ['React Native', 'Firebase', 'Augmented Reality', 'Cloud'],
       category: 'Mobile',
       image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop',
+      images: ['https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop'],
       github: '#',
       live: '#',
     },
@@ -180,13 +259,13 @@ const Projects = () => {
             <div
               key={project.id}
               className="project-card glass animate-fade-in"
-              onClick={() => setSelectedProject(project)}
+              onClick={() => openProjectModal(project)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  setSelectedProject(project);
+                  openProjectModal(project);
                 }
               }}
             >
@@ -197,6 +276,12 @@ const Projects = () => {
                   loading="lazy"
                   className="project-image"
                 />
+                {project.images && project.images.length > 1 && (
+                  <span className="project-gallery-badge">
+                    <FiImage size={13} aria-hidden="true" />
+                    {project.images.length}
+                  </span>
+                )}
               </div>
               <div className="project-content-wrapper">
                 <div className="project-content">
@@ -225,7 +310,7 @@ const Projects = () => {
                   <button
                     type="button"
                     className="project-details-link"
-                    onClick={() => setSelectedProject(project)}
+                    onClick={() => openProjectModal(project)}
                   >
                     <FiCode size={15} aria-hidden="true" />
                     {t('projects.viewDetails')}
@@ -237,7 +322,7 @@ const Projects = () => {
         </div>
       </div>
 
-      {/* Project Details Modal */}
+      {/* Project Details & Multi-Screenshot Modal */}
       {selectedProject && (
         <div className="modal-backdrop" onClick={() => setSelectedProject(null)}>
           <div className="modal-content glass animate-scale-up" onClick={(e) => e.stopPropagation()}>
@@ -247,7 +332,54 @@ const Projects = () => {
 
             <div className="modal-body-layout">
               <div className={`modal-media-banner ${selectedProject.portrait ? 'portrait' : ''}`}>
-                <img src={selectedProject.image} alt={selectedProject.title} />
+                <div className="modal-gallery-stage">
+                  <img
+                    src={activeImages[activeImageIndex]}
+                    alt={`${selectedProject.title} screenshot ${activeImageIndex + 1}`}
+                  />
+
+                  {activeImages.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        className="gallery-nav-btn gallery-prev"
+                        onClick={handlePrevImage}
+                        aria-label="Previous screenshot"
+                      >
+                        <FiChevronLeft size={22} />
+                      </button>
+                      <button
+                        type="button"
+                        className="gallery-nav-btn gallery-next"
+                        onClick={handleNextImage}
+                        aria-label="Next screenshot"
+                      >
+                        <FiChevronRight size={22} />
+                      </button>
+                      <span className="gallery-counter">
+                        {activeImageIndex + 1} / {activeImages.length}
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                {activeImages.length > 1 && (
+                  <div className="gallery-thumbs" role="tablist" aria-label="Project screenshots">
+                    {activeImages.map((imgSrc, idx) => (
+                      <button
+                        key={imgSrc}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === activeImageIndex}
+                        aria-label={`Screenshot ${idx + 1}`}
+                        className={`gallery-thumb-btn ${idx === activeImageIndex ? 'active' : ''}`}
+                        onClick={() => setActiveImageIndex(idx)}
+                      >
+                        <img src={imgSrc} alt="" loading="lazy" />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="modal-info-scroll">

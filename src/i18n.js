@@ -92,6 +92,15 @@ const translationEN = {
   "projects.filter.desktop": "Desktop",
   "projects.viewDetails": "Details",
 
+  "projects.grocerypro.title": "GroceryPro — Cloud POS",
+  "projects.grocerypro.desc": "A modern full-stack bilingual (English / Sinhala) Cloud POS & Supermarket Management System featuring an instant barcode/PLU checkout terminal, real-time analytics dashboard, batch/expiry inventory ledger, and an integrated Vercel AI SDK store assistant.",
+  "projects.grocerypro.feat1": "High-speed POS terminal supporting USB HID barcode scanners, electronic weighing scale PLUs, hold/retrieve bills, and sales returns.",
+  "projects.grocerypro.feat2": "Real-time analytics dashboard tracking today's revenue, stock valuation, gross profit margin, sales trends, and low-stock alerts.",
+  "projects.grocerypro.feat3": "Full bilingual (English / Sinhala) product catalog, barcode printing, batch & expiry tracking, suppliers, purchases, and cash sessions.",
+  "projects.grocerypro.feat4": "Built-in GroceryPro AI Assistant (Vercel AI SDK ToolLoopAgent) connected to live APIs for natural-language stock & sales queries.",
+  "projects.grocerypro.challenge": "Synchronizing fast cashier checkout workflows, electronic scale PLU barcode formats, and real-time multi-screen inventory valuations without slowing down billing.",
+  "projects.grocerypro.solution": "Built an optimized POS state flow with configurable scale PLU prefix/weight parsing, batch-tracked stock ledgers, and instant API-backed AI reporting.",
+
   "projects.project1.title": "Vasantha Iron Works POS",
   "projects.project1.desc": "A modern, responsive web-based POS & Business Management System featuring a real-time dashboard with revenue charts & stock alerts, full customer/invoice/quotation/inventory management, role-based auth (Admin/Staff), PDF generation, and Dockerised deployment.",
   "projects.project1.feat1": "Real-time interactive dashboard with sales & stock analytics charts.",
@@ -280,6 +289,15 @@ const translationDE = {
   "projects.filter.mobile": "Mobil",
   "projects.filter.desktop": "Desktop",
   "projects.viewDetails": "Details",
+
+  "projects.grocerypro.title": "GroceryPro — Cloud POS",
+  "projects.grocerypro.desc": "Ein modernes, zweisprachiges (Englisch / Singhalesisch) Cloud-POS- und Supermarkt-Managementsystem mit schnellem Barcode-/Waagen-PLU-Kassenterminal, Echtzeit-Analyse-Dashboard, Chargen-/Ablaufverfolgung und integriertem Vercel AI SDK Assistenten.",
+  "projects.grocerypro.feat1": "Schnelles Kassenterminal für USB-HID-Barcodescanner, elektronische Waagen-PLUs, geparkte Belege und Retouren.",
+  "projects.grocerypro.feat2": "Echtzeit-Dashboard für Tagesumsatz, Bestandswert, Bruttomarge, Umsatztrends und Mindestbestandswarnungen.",
+  "projects.grocerypro.feat3": "Zweisprachiger Produktkatalog (EN/SI), Etikettendruck, Chargen-/Verfallsdatum-Kontrolle, Einkauf, Lieferanten und Kassenabschlüsse.",
+  "projects.grocerypro.feat4": "Integrierter GroceryPro KI-Assistent (Vercel AI SDK ToolLoopAgent) für Live-Abfragen zu Lagerbestand und Verkäufen.",
+  "projects.grocerypro.challenge": "Nahtlose Integration von schnellem Kassenbetrieb, Waagen-PLU-Barcodes und Echtzeit-Bestandsbewertung ohne Latenz.",
+  "projects.grocerypro.solution": "Optimierter POS-Checkout mit konfigurierbarem Waagen-PLU-Parser, Chargenbuchhaltung und direkter API-Anbindung.",
 
   "projects.project1.title": "Vasantha Iron Works POS",
   "projects.project1.desc": "Ein modernes, responsives webbasiertes POS- und Geschäftsmanagementsystem mit Echtzeit-Dashboard, Umsatzdiagrammen, Bestandswarnungen, Rechnungs-/Angebotsverwaltung, Rollen-Authentifizierung, PDF-Export und Docker-Deployment.",
